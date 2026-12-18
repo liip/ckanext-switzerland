@@ -73,8 +73,13 @@ class BaseSBBHarvesterTests(unittest.TestCase):
         job = HarvestJobObj(source=source, run=False)
         run_harvest_job(job, harvester)
 
-        self.assertEqual(harvester_model.HarvestGatherError.count(), 0)
-        self.assertEqual(harvester_model.HarvestObjectError.count(), 0)
+        # Show the error messages (they contain the traceback) if the job failed
+        for error_class in (
+            harvester_model.HarvestGatherError,
+            harvester_model.HarvestObjectError,
+        ):
+            messages = [e.message for e in model.Session.query(error_class)]
+            self.assertFalse(messages, "\n\n".join(messages).replace("<br>", "\n"))
 
     def get_dataset(self, name=data.dataset_name):
         return get_action("ogdch_dataset_by_identifier")({}, {"identifier": name})
