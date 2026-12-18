@@ -24,6 +24,7 @@ import traceback
 import zipfile
 from datetime import datetime
 
+import sqlalchemy as sa
 import voluptuous
 from ckan import model
 from ckan.lib import helpers, search, uploader
@@ -1186,7 +1187,9 @@ class BaseSBBHarvester(HarvesterBase):
         # plugin)
         harvest_object.add()
 
-        model.Session.execute("SET CONSTRAINTS harvest_object_package_id_fkey DEFERRED")
+        model.Session.execute(
+            sa.text("SET CONSTRAINTS harvest_object_package_id_fkey DEFERRED")
+        )
         model.Session.flush()
 
         search.rebuild(package["id"])
