@@ -4,14 +4,15 @@
 {% set truncate_title = truncate_title or 80 %}
 
         {% block heading_title %}
-<a href="{{ h.url_for('%s.read' % package.type, id=package.name) }}" aria-label="{{ _('Navigate to dataset: {title}').format(title=title|truncate(80)) }}">
-  {{title|truncate(80)}}
+{% set title = h.dataset_display_name(package) %}
+<a href="{{ h.url_for('%s.read' % package.type, id=package.name) }}" aria-label="{{ _('Navigate to dataset: {title}').format(title=title|truncate(truncate_title)) }}">
+  {{title|truncate(truncate_title)}}
 </a>
         {% endblock %}
 
 {% block notes %}
-  {% if notes %}
-    <div>{{ notes|urlize }}</div>
+  {% if package.description %}
+    <p>{{ h.parse_and_localize(package.description) | truncate(truncate) }}</p>
   {% else %}
     <p class="empty">{{ h.humanize_entity_type('package', package.type, 'no description') or _("There is no description for this dataset.") }}</p>
   {% endif %}
