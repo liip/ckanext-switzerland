@@ -14,7 +14,6 @@ import requests
 from ckan.common import _
 from ckan.lib.helpers import _link_to
 from ckan.lib.helpers import dataset_display_name as dataset_display_name_orig
-from ckan.lib.helpers import organization_link as organization_link_orig
 from ckan.lib.helpers import url_for
 from ckan.lib.munge import munge_filename, munge_title_to_name
 
@@ -318,13 +317,6 @@ def resource_display_name(resource_dict):
         return description
     else:
         return _("Unnamed resource")
-
-
-# monkey patched version of ckan.lib.helpers.organization_link which extracts the
-# correct translation of the org
-def organization_link(organization):
-    organization["title"] = parse_and_localize(organization["title"])
-    return organization_link_orig(organization)
 
 
 # monkey patched version of ckan.lib.helpers.group_link which extracts the correct

@@ -84,7 +84,6 @@ class OgdchPlugin(plugins.SingletonPlugin):
             "resource_display_name": sh.resource_display_name,
             "group_link": sh.group_link,
             "resource_link": sh.resource_link,
-            "organization_link": sh.organization_link,
             "strxfrm": sh.strxfrm,
             # end monkey-patched helpers
             "get_langs": sh.get_langs,
@@ -153,7 +152,6 @@ h.dataset_display_name = sh.dataset_display_name
 h.resource_display_name = sh.resource_display_name
 h.group_link = sh.group_link
 h.resource_link = sh.resource_link
-h.organization_link = sh.organization_link
 h.strxfrm = sh.strxfrm
 
 

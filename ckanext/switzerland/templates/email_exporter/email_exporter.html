@@ -12,7 +12,7 @@
           <option value="{{ dataset.name }}">{{ h.parse_and_localize(dataset.title) }} ({{ dataset.follower_count }} {{ _('Followers') }})</option>
         {% endfor %}
       </select>
-      <button type="submit" class="btn btn-default">{{ _('Download') }}</button>
+      <button type="submit" class="btn btn-secondary">{{ _('Download') }}</button>
     </form>
     <br>
 {% endblock %}

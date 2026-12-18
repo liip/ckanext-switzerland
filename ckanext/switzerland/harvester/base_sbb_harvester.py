@@ -12,6 +12,7 @@ table.
 third stages (``HarvestObjectError``) are stored in the ``harvest_object_error`` table.
 """
 
+import copy
 import ftplib  # for errors only
 import io
 import logging
@@ -24,6 +25,7 @@ import traceback
 import zipfile
 from datetime import datetime
 
+import sqlalchemy as sa
 import voluptuous
 from ckan import model
 from ckan.lib import helpers, search, uploader
@@ -103,7 +105,7 @@ class BaseSBBHarvester(HarvesterBase):
         "extras": [],
         "language": ["en", "de", "fr", "it"],
         # relations
-        "relations": [{}],
+        "relations": [],
         "relationships_as_object": [],
         "relationships_as_subject": [],
         "see_alsos": [],
@@ -219,7 +221,8 @@ class BaseSBBHarvester(HarvesterBase):
         if self.package_dict_meta:
             # add each key/value from the meta data of the harvester
             for key, val in list(self.package_dict_meta.items()):
-                package_dict[key] = val
+                # copy, so that CKAN actions cannot change the class attribute
+                package_dict[key] = copy.deepcopy(val)
 
         return package_dict
 
@@ -899,7 +902,10 @@ class BaseSBBHarvester(HarvesterBase):
                         % str(old_resource_meta)
                     )
 
-            resource_meta = self.resource_dict_meta
+            # Copy: resource_create (since CKAN 2.12) writes the new resource id into
+            # the dict it gets. Without a copy, the id would stick to the class
+            # attribute and the next resource_create would overwrite this resource.
+            resource_meta = copy.deepcopy(self.resource_dict_meta)
 
             resource_meta["identifier"] = file_name
 
@@ -1186,7 +1192,9 @@ class BaseSBBHarvester(HarvesterBase):
         # plugin)
         harvest_object.add()
 
-        model.Session.execute("SET CONSTRAINTS harvest_object_package_id_fkey DEFERRED")
+        model.Session.execute(
+            sa.text("SET CONSTRAINTS harvest_object_package_id_fkey DEFERRED")
+        )
         model.Session.flush()
 
         search.rebuild(package["id"])

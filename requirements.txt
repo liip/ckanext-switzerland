@@ -1,10 +1,10 @@
-boto3==1.28.21
+boto3==1.45.3
 ckantoolkit==0.0.7
 geomet==1.0.0
 iribaker==0.2
 paramiko==3.5.1
 pysftp==0.2.9
-requests==2.31.0
+requests==2.34.2
 routes==2.5.1
 unicodecsv==0.14.1
 voluptuous==0.13.1
