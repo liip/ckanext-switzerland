@@ -72,8 +72,10 @@ class BaseSBBHarvesterTests(unittest.TestCase):
 
         job = HarvestJobObj(source=source, run=False)
         run_harvest_job(job, harvester)
+        self.assert_no_harvest_errors()
 
-        # Show the error messages (they contain the traceback) if the job failed
+    def assert_no_harvest_errors(self):
+        """Fail with the stored error messages (they contain the traceback)."""
         for error_class in (
             harvester_model.HarvestGatherError,
             harvester_model.HarvestObjectError,
