@@ -12,6 +12,7 @@ table.
 third stages (``HarvestObjectError``) are stored in the ``harvest_object_error`` table.
 """
 
+import copy
 import ftplib  # for errors only
 import io
 import logging
@@ -220,7 +221,8 @@ class BaseSBBHarvester(HarvesterBase):
         if self.package_dict_meta:
             # add each key/value from the meta data of the harvester
             for key, val in list(self.package_dict_meta.items()):
-                package_dict[key] = val
+                # copy, so that CKAN actions cannot change the class attribute
+                package_dict[key] = copy.deepcopy(val)
 
         return package_dict
 
@@ -900,7 +902,10 @@ class BaseSBBHarvester(HarvesterBase):
                         % str(old_resource_meta)
                     )
 
-            resource_meta = self.resource_dict_meta
+            # Copy: resource_create (since CKAN 2.12) writes the new resource id into
+            # the dict it gets. Without a copy, the id would stick to the class
+            # attribute and the next resource_create would overwrite this resource.
+            resource_meta = copy.deepcopy(self.resource_dict_meta)
 
             resource_meta["identifier"] = file_name
 
