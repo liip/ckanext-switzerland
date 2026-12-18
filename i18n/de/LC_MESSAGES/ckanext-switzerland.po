@@ -1317,3 +1317,8 @@ msgstr "Zuletzt aktiv"
 #~ msgid "No showcases found"
 #~ msgstr "Keine Showcases gefunden"
 
+
+# Overrides a broken CKAN 2.12 core translation (placeholder {name_or_id} instead of {name}),
+# which makes every resource page fail with KeyError: 'name_or_id'. Can be removed once fixed upstream.
+msgid "Navigate to resource: {name}"
+msgstr "Ressource „{name}“ anzeigen"
