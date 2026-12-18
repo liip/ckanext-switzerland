@@ -43,7 +43,7 @@
         </thead>
         <tbody>
           {% for package in packages %}
-            {% set title = h.parse_and_localize(package.title) or package.name %}
+            {% set title = package.title or package.name %}
             {% set notes = h.markdown_extract(package.notes, extract_length=180) %}
             <tr>
               <td>
@@ -54,7 +54,7 @@
                   {{ _('Edit') }}
                 </a>
                 <h3 class="dataset-heading">
-                  <a href="{{ h.url_for(package.type ~ '.read', id=package.name) }}" title="{{ title }}">
+                  <a href="{{ h.url_for(package.type ~ '.read', id=package.name) }}" aria-label="{{ _('Open details page for dataset - {title}').format(title=title|truncate(80)) }}">
                     {{ title|truncate(80) }}
                   </a>
                   {% if package.get('state', '').startswith('draft') %}
