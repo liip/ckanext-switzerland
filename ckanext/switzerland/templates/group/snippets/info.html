@@ -3,7 +3,7 @@
 
 {% block heading %}
 <h2 class="heading">
-  {{ group.display_name }}
+  {{ h.parse_and_localize(group.title) }}
   {% if group.state == 'deleted' %}
     [{{ _('Deleted') }}]
   {% endif %}
