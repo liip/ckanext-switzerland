@@ -1,6 +1,5 @@
 black==24.1.1
 flake8==7.0.0
-fs==2.4.16
 isort==5.13.2
 mock==5.1.0
 numpy==2.5.5

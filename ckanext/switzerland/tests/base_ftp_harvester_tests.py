@@ -8,13 +8,13 @@ import ckan.model as model
 from ckan.lib import uploader
 from ckan.lib.dictization.model_dictize import resource_dictize
 from ckan.logic import get_action
-from fs.memoryfs import MemoryFS
 
 from ckanext.harvest import model as harvester_model
 from ckanext.harvest.tests.factories import HarvestJobObj, HarvestSourceObj
 from ckanext.harvest.tests.lib import run_harvest_job
 
 from . import data
+from .helpers.memory_fs import MemoryFS
 
 
 class BaseSBBHarvesterTests(unittest.TestCase):
