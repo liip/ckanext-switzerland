@@ -2,12 +2,12 @@
 {% set dataset_type = h.default_package_type() %}
 
 {% block heading %}
-<h1 class="heading">
+<h2 class="heading">
   {{ h.parse_and_localize(group.title) }}
   {% if group.state == 'deleted' %}
     [{{ _('Deleted') }}]
   {% endif %}
-</h1>
+</h2>
 {% endblock %}
 
 {% block description %}
