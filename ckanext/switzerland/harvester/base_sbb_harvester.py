@@ -103,7 +103,7 @@ class BaseSBBHarvester(HarvesterBase):
         "extras": [],
         "language": ["en", "de", "fr", "it"],
         # relations
-        "relations": [{}],
+        "relations": [],
         "relationships_as_object": [],
         "relationships_as_subject": [],
         "see_alsos": [],
