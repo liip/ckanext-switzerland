@@ -25,7 +25,11 @@
 schema. We used to use the `version` attribute for this but this is an internal
 attribute that should not be used so starting from CKAN 2.10 we use the `name`
 attribute with the form `ckan-X.Y` -->
-<schema name="ckan-2.10" version="1.6">
+<!-- CKAN only starts if it supports the schema name (`ckan-X.Y`). `ckan-2.11` is
+supported by CKAN 2.11 and 2.12, so this schema works with both and doesn't have
+to be deployed together with the CKAN image. The content matches the upstream
+schema of CKAN 2.10 to 2.12 (plus our multilingual fields). -->
+<schema name="ckan-2.11" version="1.6">
 
 <types>
     <fieldType name="string" class="solr.StrField" sortMissingLast="true" omitNorms="true"/>
